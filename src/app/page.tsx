@@ -3,12 +3,12 @@ import HeroSection from "@/components/sections/HeroSection";
 import ManifestoSection from "@/components/sections/ManifestoSection";
 import WhatIDoSection from "@/components/sections/WhatIDoSection";
 import WorkSection from "@/components/sections/WorkSection";
-import StartupSection from "@/components/sections/StartupSection";
 import ConceptLabSection from "@/components/sections/ConceptLabSection";
 import AchievementsSection from "@/components/sections/AchievementsSection";
 import TeachingSection from "@/components/sections/TeachingSection";
 import TravelSection from "@/components/sections/TravelSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import FaqSection from "@/components/sections/FaqSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/sections/Footer";
 import SectionCut from "@/components/motion/SectionCut";
@@ -25,13 +25,13 @@ export default function Home() {
         <WhatIDoSection />
         <SectionCut scene="02" label="Selected Work" />
         <WorkSection />
-        <StartupSection />
         <ConceptLabSection />
         <SectionCut scene="03" label="Recognition" />
         <AchievementsSection />
         <TeachingSection />
         <TravelSection />
         <TestimonialsSection />
+        <FaqSection />
         <SectionCut scene="04" label="Contact" />
         <ContactSection />
       </main>

@@ -12,11 +12,11 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
+  BrainCircuit,
   Clapperboard,
   GraduationCap,
+  Megaphone,
   Play,
-  Rocket,
-  Trophy,
 } from "lucide-react";
 import { HERO } from "@/lib/constants";
 import { EASE_CINE } from "@/lib/animations";
@@ -24,7 +24,7 @@ import Magnetic from "@/components/ui/Magnetic";
 import VideoModal from "@/components/ui/VideoModal";
 import ScrambleText from "@/components/motion/ScrambleText";
 
-const ROLE_ICONS = [Clapperboard, Rocket, Trophy, GraduationCap];
+const ROLE_ICONS = [Clapperboard, Megaphone, BrainCircuit, GraduationCap];
 const VISIBLE_PILLS = 3;
 
 export default function HeroSection() {
@@ -111,19 +111,21 @@ export default function HeroSection() {
         <motion.div
           style={reducedMotion ? undefined : { y: textY, opacity: textFade }}
         >
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: EASE_CINE }}
-            className="mb-4 font-body text-xs font-medium uppercase tracking-[0.3em] text-gold md:text-sm"
-          >
-            {HERO.eyebrow}
-          </motion.p>
-
+          {/* the keyword line lives inside the h1 so the page's main
+              heading names what Mazin does, not just the slogan */}
           <motion.h1
             style={{ x: headlineX }}
             className="font-display leading-[0.88] text-cream"
           >
+            <motion.span
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1, ease: EASE_CINE }}
+              className="mb-4 block font-body text-xs font-medium uppercase leading-normal tracking-[0.3em] text-gold md:text-sm"
+            >
+              {HERO.eyebrow}
+              <span className="sr-only">: </span>
+            </motion.span>
             {HERO.headline.map((line, i) => (
               <span
                 key={line}
@@ -140,6 +142,9 @@ export default function HeroSection() {
                   }}
                 >
                   {line}
+                  {i < HERO.headline.length - 1 && (
+                    <span className="sr-only"> </span>
+                  )}
                   {i === HERO.headline.length - 1 && (
                     <span className="text-gold">.</span>
                   )}
@@ -226,7 +231,7 @@ export default function HeroSection() {
           {HERO.stats.map((stat, i) => (
             <span
               key={stat}
-              className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:text-xs"
+              className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
             >
               <ScrambleText text={stat} />
               {i < HERO.stats.length - 1 && (

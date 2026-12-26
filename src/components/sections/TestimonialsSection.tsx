@@ -38,7 +38,7 @@ export default function TestimonialsSection() {
                 <p className="font-body text-sm font-semibold text-cream">
                   {t.name}
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+                <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-faint">
                   {t.role}
                 </p>
               </footer>

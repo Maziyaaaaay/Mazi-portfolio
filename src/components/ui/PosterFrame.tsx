@@ -31,7 +31,7 @@ export default function PosterFrame({
       >
         {poster.title}
       </p>
-      <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.3em] text-cream/40">
+      <p className="mt-2 font-mono text-xs uppercase tracking-[0.3em] text-cream/40">
         {poster.sub}
       </p>
     </div>

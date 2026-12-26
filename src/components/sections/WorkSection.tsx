@@ -19,26 +19,22 @@ type FilterId = (typeof WORK_FILTERS)[number]["id"];
 
 /** Editorial variation — not every frame is the same shape. */
 const ASPECTS: Record<string, string> = {
-  hu: "aspect-[16/9] md:aspect-[21/9]",
+  "dar-al-saif": "aspect-[16/9] md:aspect-[21/9]",
+  bornora: "aspect-[4/5]",
   topad: "aspect-[4/5]",
-  coreve: "aspect-[4/5]",
   nurena: "aspect-[16/10]",
   ict: "aspect-[4/5]",
-  ampaware: "aspect-[4/3]",
-  tripsplit: "aspect-[4/5]",
   calivista: "aspect-[16/10]",
   "art-of-teaching": "aspect-video",
 };
 
 /* uniform frames for the horizontal reel */
 const REEL_ASPECTS: Record<string, string> = {
-  hu: "aspect-[16/10]",
+  "dar-al-saif": "aspect-[16/10]",
+  bornora: "aspect-[4/5]",
   topad: "aspect-[4/5]",
-  coreve: "aspect-[4/5]",
   nurena: "aspect-[16/10]",
   ict: "aspect-[4/5]",
-  ampaware: "aspect-[4/3]",
-  tripsplit: "aspect-[4/5]",
   calivista: "aspect-[16/10]",
   "art-of-teaching": "aspect-video",
 };
@@ -63,7 +59,7 @@ function FilterTabs({
           role="tab"
           aria-selected={filter === f.id}
           onClick={() => setFilter(f.id)}
-          className={`relative pb-3 font-body text-sm uppercase tracking-[0.12em] transition-colors duration-300 ${
+          className={`relative min-h-11 pb-3 font-body text-sm uppercase tracking-[0.12em] transition-colors duration-300 ${
             filter === f.id ? "text-cream" : "text-muted hover:text-cream"
           }`}
         >
@@ -154,7 +150,7 @@ export default function WorkSection() {
               <SectionLabel>Portfolio</SectionLabel>
               <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
                 <SplitReveal
-                  text="SELECTED WORK"
+                  text="AI FILMS & SELECTED WORK"
                   className="font-display text-[clamp(40px,5vw,76px)] leading-none text-cream"
                 />
                 <FilterTabs filter={filter} setFilter={setFilter} />
@@ -190,7 +186,7 @@ export default function WorkSection() {
           <SectionLabel>Portfolio</SectionLabel>
 
           <SplitReveal
-            text="SELECTED WORK"
+            text="AI FILMS & SELECTED WORK"
             className="mt-6 font-display text-[clamp(56px,9vw,120px)] leading-none text-cream"
           />
 

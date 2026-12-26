@@ -43,16 +43,18 @@ function ConceptCard({
               {...blurProps(concept.image)}
               alt={concept.alt}
               fill
-              sizes="(min-width: 1024px) 25vw, 50vw"
+              sizes="(min-width: 1024px) 20vw, 50vw"
               className="object-cover grayscale-[0.85] sepia-[0.12] transition-[filter] duration-500 group-hover:grayscale-0 group-hover:sepia-0"
               loading="lazy"
             />
           </div>
-          <HoverPreview
-            src={concept.video}
-            poster={concept.image}
-            active={hovered}
-          />
+          {concept.video && (
+            <HoverPreview
+              src={concept.video}
+              poster={concept.image}
+              active={hovered}
+            />
+          )}
           <span
             className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
               hovered ? "opacity-100" : "opacity-0"
@@ -64,7 +66,7 @@ function ConceptCard({
           </span>
         </button>
       </Tilt>
-      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+      <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-faint">
         {concept.tag}
       </p>
       <h3 className="mt-1 font-body text-sm font-semibold text-cream">
@@ -75,7 +77,11 @@ function ConceptCard({
 }
 
 export default function ConceptLabSection() {
-  const [playing, setPlaying] = useState<{ src: string; title: string } | null>(
+  const [playing, setPlaying] = useState<{
+    src: string | null;
+    youtubeId: string | null;
+    title: string;
+  } | null>(
     null
   );
 
@@ -104,14 +110,18 @@ export default function ConceptLabSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
+          className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-5"
         >
           {CONCEPTS.map((concept) => (
             <ConceptCard
               key={concept.id}
               concept={concept}
               onPlay={() =>
-                setPlaying({ src: concept.video, title: concept.title })
+                setPlaying({
+                  src: concept.video ?? null,
+                  youtubeId: concept.youtube ?? null,
+                  title: concept.title,
+                })
               }
             />
           ))}
@@ -121,6 +131,7 @@ export default function ConceptLabSection() {
       <VideoModal
         open={Boolean(playing)}
         src={playing?.src ?? null}
+        youtubeId={playing?.youtubeId}
         title={playing?.title}
         onClose={() => setPlaying(null)}
       />

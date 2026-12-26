@@ -54,7 +54,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
       <label className="flex flex-col gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+        <span className="font-mono text-xs uppercase tracking-[0.25em] text-faint">
           Name
         </span>
         <input
@@ -67,7 +67,7 @@ export default function ContactForm() {
         />
       </label>
       <label className="flex flex-col gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+        <span className="font-mono text-xs uppercase tracking-[0.25em] text-faint">
           Email
         </span>
         <input
@@ -80,7 +80,7 @@ export default function ContactForm() {
         />
       </label>
       <label className="flex flex-col gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+        <span className="font-mono text-xs uppercase tracking-[0.25em] text-faint">
           Project
         </span>
         <textarea
@@ -105,7 +105,7 @@ export default function ContactForm() {
         />
       </button>
 
-      <p role="status" className="min-h-5 font-mono text-[11px] tracking-[0.1em]">
+      <p role="status" className="min-h-5 font-mono text-xs tracking-[0.1em]">
         {status === "sent" && (
           <span className="text-gold">Received — I&apos;ll get back to you soon.</span>
         )}

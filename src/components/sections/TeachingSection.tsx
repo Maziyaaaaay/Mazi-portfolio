@@ -68,7 +68,7 @@ export default function TeachingSection() {
             />
             <div className="glass glass-heavy relative rounded-md p-10">
               <span className="glass-sheen" aria-hidden />
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-faint">
                 {TEACHING.coursePlatform} · Course
               </p>
               <p className="mt-6 font-display text-[clamp(44px,5vw,64px)] leading-[0.95] text-gold">
@@ -78,7 +78,7 @@ export default function TeachingSection() {
                 {TEACHING.courseBy}
               </p>
 
-              <div className="mt-8 space-y-2 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
+              <div className="mt-8 space-y-2 border-t border-line pt-6 font-mono text-xs uppercase tracking-[0.15em] text-muted">
                 <p>Real client briefs</p>
                 <p>Full AI production pipeline</p>
                 <p>Output: commercialized AI ads</p>
@@ -90,7 +90,7 @@ export default function TeachingSection() {
               <div className="mt-8">
                 <Magnetic strength={0.3}>
                   <a
-                    href={`mailto:${SITE.email}?subject=AI%20Contentology%20—%20Waitlist`}
+                    href={`mailto:${SITE.email}?subject=AI%20Contentology%20Waitlist`}
                     className="inline-flex items-center gap-2 rounded-full border border-gold px-7 py-3 font-body text-xs font-semibold uppercase tracking-[0.15em] text-gold transition-colors duration-300 hover:bg-gold hover:text-void"
                   >
                     Join the Waitlist

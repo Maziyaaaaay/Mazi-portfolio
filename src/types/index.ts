@@ -1,4 +1,4 @@
-export type ProjectCategory = "ai-films" | "web-app" | "startup";
+export type ProjectCategory = "ai-films" | "web-app";
 
 export type ProjectStatus =
   | "DELIVERED"
@@ -22,7 +22,7 @@ export interface PosterStyle {
 /** Where a full film lives — self-hosted file or a platform embed. */
 export type VideoSource =
   | { kind: "file"; src: string }
-  | { kind: "youtube"; id: string }
+  | { kind: "youtube"; id: string; /** ISO date the video went up. */ uploaded?: string }
   | { kind: "vimeo"; id: string };
 
 /** Expanded-view case content. Every field optional — the modal only
@@ -37,6 +37,8 @@ export interface CaseStudy {
 
 export interface Project {
   id: string;
+  /** URL segment for the case-study page: /work/<slug> */
+  slug: string;
   title: string;
   category: ProjectCategory;
   /** e.g. "AI BRAND FILM · UAE" */
@@ -76,7 +78,10 @@ export interface Concept {
   title: string;
   /** Small mono tag, e.g. "SPEC AD". */
   tag: string;
-  video: string;
+  /** Self-hosted file — also drives the muted hover preview. */
+  video?: string;
+  /** YouTube id — when set, the full player embeds this instead. */
+  youtube?: string;
   image: string;
   alt: string;
 }

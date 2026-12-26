@@ -29,7 +29,7 @@ export default function AchievementsSection() {
         <SectionLabel>Recognition</SectionLabel>
 
         <SplitReveal
-          text="EARNED, NOT CLAIMED"
+          text="AWARDS & RECOGNITION"
           className="mt-6 font-display text-[clamp(48px,7vw,96px)] leading-none text-cream"
         />
 

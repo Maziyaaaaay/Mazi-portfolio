@@ -9,6 +9,8 @@ import { EASE_CINE } from "@/lib/animations";
 interface VideoModalProps {
   open: boolean;
   src: string | null;
+  /** When set, embeds the YouTube player instead of a file. */
+  youtubeId?: string | null;
   title?: string;
   onClose: () => void;
 }
@@ -16,6 +18,7 @@ interface VideoModalProps {
 export default function VideoModal({
   open,
   src,
+  youtubeId,
   title,
   onClose,
 }: VideoModalProps) {
@@ -39,7 +42,7 @@ export default function VideoModal({
 
   return (
     <AnimatePresence>
-      {open && src && (
+      {open && (src || youtubeId) && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -75,13 +78,23 @@ export default function VideoModal({
               </p>
             )}
             {/* Video only mounts when the modal opens — nothing preloads. */}
-            <video
-              src={asset(src)}
-              controls
-              autoPlay
-              playsInline
-              className="max-h-[80vh] w-full rounded-sm bg-black"
-            />
+            {youtubeId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                title={title ?? "Video player"}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                className="aspect-video max-h-[80vh] w-full rounded-sm bg-black"
+              />
+            ) : (
+              <video
+                src={asset(src!)}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[80vh] w-full rounded-sm bg-black"
+              />
+            )}
           </motion.div>
         </motion.div>
       )}

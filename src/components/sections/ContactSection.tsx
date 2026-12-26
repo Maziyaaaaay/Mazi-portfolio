@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Linkedin, Mail, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+} from "lucide-react";
 import { CONTACT, SITE, WORK_WITH_ME } from "@/lib/constants";
 import { asset } from "@/lib/asset";
 import { fadeUp, staggerChildren, VIEWPORT_ONCE } from "@/lib/animations";
@@ -33,6 +40,13 @@ const CONTACT_BLOCKS = [
     href: SITE.linkedin,
     external: true,
   },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    value: SITE.instagramLabel,
+    href: SITE.instagram,
+    external: true,
+  },
 ];
 
 export default function ContactSection() {
@@ -62,7 +76,7 @@ export default function ContactSection() {
         <SectionLabel>{CONTACT.eyebrow}</SectionLabel>
 
         <SplitReveal
-          text="READY WHEN YOU ARE."
+          text={CONTACT.heading}
           className="mt-6 font-display text-[clamp(60px,11vw,160px)] leading-[0.92] text-cream"
         />
 
@@ -125,7 +139,7 @@ export default function ContactSection() {
             <motion.span
               key={offer}
               variants={fadeUp}
-              className="glass glass-light rounded-full px-5 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/85"
+              className="glass glass-light rounded-full px-5 py-2 font-mono text-xs uppercase tracking-[0.2em] text-cream/85"
             >
               {offer}
             </motion.span>
@@ -183,7 +197,7 @@ export default function ContactSection() {
                   <block.icon size={18} aria-hidden />
                 </span>
                 <span>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+                  <span className="block font-mono text-xs uppercase tracking-[0.25em] text-faint">
                     {block.label}
                   </span>
                   <span className="mt-1 block break-all font-body text-sm text-cream transition-colors duration-300 group-hover:text-gold">
@@ -200,7 +214,7 @@ export default function ContactSection() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
           >
-            <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-faint">
               Or brief me right here
             </p>
             <ContactForm />

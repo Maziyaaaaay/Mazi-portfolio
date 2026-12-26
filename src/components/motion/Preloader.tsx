@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { EASE_CINE } from "@/lib/animations";
 
 /**
- * Film-leader preloader: a 0→100 counter over ~1.2s, then a curtain
+ * Film-leader preloader: a 0→100 counter over ~0.5s, then a curtain
  * wipe up into the hero. Shows once per session (pre-paint script in
  * layout hides it on repeat visits before hydration), never under
  * reduced motion, and a pure-CSS fallback fades it away for no-JS
@@ -22,7 +22,7 @@ export default function Preloader() {
       return;
     }
     const t0 = performance.now();
-    const DURATION = 1200;
+    const DURATION = 500;
     let raf = requestAnimationFrame(function tick(t) {
       const p = Math.min(1, (t - t0) / DURATION);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -47,7 +47,7 @@ export default function Preloader() {
           ? { clipPath: "inset(0 0 100% 0)" }
           : { clipPath: "inset(0 0 0% 0)" }
       }
-      transition={{ duration: 0.75, ease: EASE_CINE }}
+      transition={{ duration: 0.45, ease: EASE_CINE }}
       onAnimationComplete={() => {
         if (phase === "wipe") setPhase("done");
       }}
@@ -57,7 +57,7 @@ export default function Preloader() {
       <p className="font-display text-[clamp(120px,24vw,320px)] leading-none text-cream">
         {pct}
       </p>
-      <div className="absolute inset-x-0 bottom-10 flex items-center justify-between px-8 font-mono text-[10px] uppercase tracking-[0.3em] text-muted md:px-16">
+      <div className="absolute inset-x-0 bottom-10 flex items-center justify-between px-8 font-mono text-xs uppercase tracking-[0.3em] text-muted md:px-16">
         <span>Mazin KP · 24FPS</span>
         <span className="text-gold">
           TC 00:00:{String(pct).padStart(3, "0")}

@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import {
+  BrainCircuit,
   Clapperboard,
   GraduationCap,
-  PenTool,
+  Megaphone,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -17,18 +18,18 @@ import Tilt from "@/components/ui/Tilt";
 const ICONS: Record<string, LucideIcon> = {
   clapperboard: Clapperboard,
   "graduation-cap": GraduationCap,
-  zap: Zap,
-  "pen-tool": PenTool,
+  megaphone: Megaphone,
+  "brain-circuit": BrainCircuit,
 };
 
 export default function WhatIDoSection() {
   return (
-    <section aria-label="Services">
+    <section id="services" aria-label="Services">
       <div className="container-cine section-pad">
         <SectionLabel>Services</SectionLabel>
 
         <SplitReveal
-          text="FOUR THINGS I DO"
+          text="AI SERVICES FOR BRANDS"
           className="mt-6 font-display text-[clamp(48px,7vw,96px)] leading-none text-cream"
         />
 

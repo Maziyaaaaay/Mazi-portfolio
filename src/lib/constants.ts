@@ -16,21 +16,23 @@ export const SITE = {
   name: "Muhammed Mazin KP",
   shortName: "Mazin KP",
   url: "https://www.mazinkp.in",
-  title: "Muhammed Mazin KP — AI Content Architect, Educator & Founder",
+  title: "Muhammed Mazin KP — AI Brand Films, AI Ads & Consulting",
   description:
-    "AI Content Architect producing cinematic AI brand films for clients worldwide. Co-founder & CEO of AmpAware. 5x Hackathon Winner from Kerala, India.",
+    "AI brand films and product ads for brands across the GCC, India, the UK and US. Plus AI consulting, marketing strategy and training by Mazin KP.",
   email: "mazinkp2005@gmail.com",
   phone: "+91 7306667874",
   phoneHref: "tel:+917306667874",
   linkedin: "https://www.linkedin.com/in/mzinkp2005",
   linkedinLabel: "linkedin.com/in/mzinkp2005",
+  instagram: "https://www.instagram.com/maziyaaaaay/",
+  instagramLabel: "@maziyaaaaay",
   location: "Kerala, India",
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Work", href: "#work" },
-  { label: "Teaching", href: "#teaching" },
-  { label: "Startup", href: "#startup" },
+  { label: "Services", href: "#services" },
+  { label: "Training", href: "#teaching" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -40,23 +42,19 @@ export const NAV_LINKS: NavLink[] = [
 /* ------------------------------------------------------------------ */
 
 export const HERO = {
-  eyebrow: "Kerala, India — AI Content Architect",
+  /** Keyword line — rendered inside the <h1>, above the slogan. */
+  eyebrow: "Mazin KP — AI Brand Films & AI Ads",
   headline: ["MAKING", "BRANDS", "MOVE"],
-  roles: [
-    "AI Brand Films",
-    "Co-founder · AmpAware",
-    "Hackathon Winner",
-    "AI Education",
-  ],
+  roles: ["AI Brand Films", "AI Product Ads", "AI Consulting", "AI Training"],
   supporting:
-    "Cinematic AI brand films for brands worldwide. Co-founder & CEO of AmpAware.",
+    "Cinematic AI brand films and product ads for brands across the GCC, India and worldwide. AI consulting and training for teams that want to use AI properly.",
   reelVideo: "/uploads/films/nurena.mp4",
   reelTitle: "Showreel — Nurena Wellness",
   stats: [
-    "5+ Hackathon Wins",
-    "6 Countries Visited",
+    "70+ Client Projects",
     "3+ Years Building",
-    "50+ Client Projects",
+    "6+ Countries",
+    "5+ Hackathon Wins",
   ],
 } as const;
 
@@ -75,15 +73,15 @@ export const MANIFESTO = {
     },
     { text: "will this move someone?", gold: true },
     {
-      text: " That's the standard. Global brands, student creators, startup decks — ",
+      text: " That's the standard. Global brands, local businesses, student creators — ",
     },
     { text: "same answer required.", gold: true },
   ],
   stats: [
+    { value: 70, suffix: "+", label: "Client Projects" },
+    { value: 3, suffix: "+", label: "Years Building" },
+    { value: 6, suffix: "+", label: "Countries" },
     { value: 5, suffix: "", label: "Hackathon Wins" },
-    { value: 6, suffix: "", label: "Countries Explored" },
-    { value: 50, suffix: "+", label: "Client Projects" },
-    { value: 3, suffix: "", label: "Years Building" },
   ] as StatItem[],
 } as const;
 
@@ -97,32 +95,32 @@ export const SERVICES: Service[] = [
     icon: "clapperboard",
     title: "AI BRAND FILMS",
     description:
-      "Cinematic product spots and commercials, built with generative AI, for brands that want to stand out.",
-    clients: "HU (UAE) · TopAd (Oman) · Coreve · Nurena",
+      "Cinematic brand and identity films built with generative AI — for brands that want to look like they belong in a commercial, without a physical shoot.",
+    clients: "Bornora (UAE) · TopAd (Oman) · Nurena · ICT School",
   },
   {
-    id: "startup-building",
-    icon: "zap",
-    title: "STARTUP BUILDING",
+    id: "ai-product-ads",
+    icon: "megaphone",
+    title: "AI PRODUCT ADS",
     description:
-      "Co-founding AmpAware, a smart electricity monitoring system for Kerala households.",
-    clients: "AmpAware · TripSplit · Calivista",
+      "Short product commercials and social ads for Instagram, TikTok and Meta campaigns — built to launch a product or run as paid creative.",
+    clients: "Dar Al Saif (Oman) · Nurena · TopAd (Oman)",
   },
   {
-    id: "ai-education",
+    id: "ai-consulting-marketing",
+    icon: "brain-circuit",
+    title: "AI CONSULTING & MARKETING",
+    description:
+      "AI strategy and system building: where and when to implement AI, and how it grows the business. Plus Instagram- and LinkedIn-led marketing strategy.",
+    clients: "AI Strategy · System Building · Instagram & LinkedIn Marketing",
+  },
+  {
+    id: "ai-training",
     icon: "graduation-cap",
-    title: "AI EDUCATION",
+    title: "AI TRAINING",
     description:
-      "Teaching creators and students to produce commercialized AI content, not just play with tools.",
+      "Teaching creators, students and teams to produce commercial-grade AI content, not just play with tools.",
     clients: "AI Contentology Course · Synaptics Workshop · 50+ Students Taught",
-  },
-  {
-    id: "content-brand",
-    icon: "pen-tool",
-    title: "CONTENT & BRAND",
-    description:
-      "LinkedIn content strategy, personal branding, and thought leadership for the AI generation.",
-    clients: "Personal Brand · Client Ghostwriting",
   },
 ];
 
@@ -134,33 +132,51 @@ export const WORK_FILTERS = [
   { id: "all", label: "ALL" },
   { id: "ai-films", label: "AI FILMS" },
   { id: "web-app", label: "WEB & APP" },
-  { id: "startup", label: "STARTUP" },
 ] as const;
 
 export const PROJECTS: Project[] = [
   {
-    id: "hu",
-    title: "HU — Brand Identity Film",
+    id: "dar-al-saif",
+    slug: "dar-al-saif-perfume-ad",
+    title: "Dar Al Saif — Perfume Ad",
+    category: "ai-films",
+    categoryLabel: "AI PRODUCT AD · OMAN",
+    description:
+      "AI perfume commercial for Dar Al Saif, produced for an Oman-based team and made to be shown on screen at a major event.",
+    status: "DELIVERED",
+    featured: true,
+    image: "/uploads/films/dar-al-saif.jpg",
+    imageAlt:
+      "Frame from the Dar Al Saif perfume ad: a woman in a red headscarf with a young boy in a white cap, in warm sunlight",
+    video: { kind: "youtube", id: "gPsk6m66CaM", uploaded: "2026-12-05" },
+    caseStudy: {
+      brief:
+        "A perfume ad for an Oman-based team, built to be screened at a large live event — so it had to hold up on a big screen in front of a crowd.",
+      // TODO(Mazin): approach / outcome / credits
+    },
+  },
+  {
+    id: "bornora",
+    slug: "bornora-product-film",
+    title: "Bornora — Product Film",
     category: "ai-films",
     categoryLabel: "AI BRAND FILM · UAE",
     description:
-      "Full brand identity and product commercial for Happy User, a UAE lifestyle electronics brand. Lime green × forest dark green × cinematic black.",
+      "Product film for Bornora, a new UAE startup — made to show the product to potential investors and first clients.",
     status: "DELIVERED",
-    link: "https://myhustore.com",
-    featured: true,
-    image: "/uploads/films/hu.jpg",
-    imageAlt: "Frame from the HU brand identity film for Happy User, UAE",
-    video: { kind: "file", src: "/uploads/films/hu.mp4" },
+    image: "/uploads/films/bornora.jpg",
+    imageAlt:
+      "Frame from the Bornora product film: a man smiling as he is handed a framed print in a warmly lit room",
+    video: { kind: "youtube", id: "ypeNYVu0n3k", uploaded: "2026-12-05" },
     caseStudy: {
       brief:
-        "Give Happy User, a UAE lifestyle electronics brand, a full brand identity and a product commercial in one pass — lime green × forest dark green × cinematic black.",
-      // TODO(Mazin): approach — how the look was developed for HU
-      // TODO(Mazin): outcome — results/reception after delivery
-      // TODO(Mazin): credits — anyone besides you on this film?
+        "A UAE-based founder needed a film to convince investors and showcase his new product to potential clients before launch.",
+      // TODO(Mazin): approach / outcome / credits
     },
   },
   {
     id: "topad",
+    slug: "topad-exhibition-commercial",
     title: "TopAd — Exhibition Commercial",
     category: "ai-films",
     categoryLabel: "AI BRAND FILM · OMAN",
@@ -177,24 +193,8 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "coreve",
-    title: "Coreve — Sneaker Brand Launch",
-    category: "ai-films",
-    categoryLabel: "AI BRAND FILM · D2C",
-    description:
-      "Product launch film for a D2C sneaker brand for abaya-wearing women. Cultural precision meets modern aesthetics.",
-    status: "DELIVERED",
-    image: "/uploads/films/coreve.jpg",
-    imageAlt: "Frame from the Coreve sneaker launch film",
-    video: { kind: "file", src: "/uploads/films/coreve.mp4" },
-    caseStudy: {
-      brief:
-        "Launch film for a D2C sneaker brand designed for abaya-wearing women — cultural precision meets modern aesthetics.",
-      // TODO(Mazin): approach / outcome / credits
-    },
-  },
-  {
     id: "nurena",
+    slug: "nurena-wellness-film",
     title: "Nurena — Wellness Film",
     category: "ai-films",
     categoryLabel: "AI BRAND FILM · WELLNESS",
@@ -203,7 +203,9 @@ export const PROJECTS: Project[] = [
     status: "DELIVERED",
     image: "/uploads/films/nurena.jpg",
     imageAlt: "Frame from the Nurena Mobile Wellness brand film",
-    video: { kind: "file", src: "/uploads/films/nurena.mp4" },
+    video: { kind: "youtube", id: "6JcakZTzbbo", uploaded: "2026-12-05" },
+    // self-hosted cut still drives the hover preview and the hero reel
+    previewSrc: "/uploads/films/nurena.mp4",
     caseStudy: {
       brief:
         "Brand film for Nurena Mobile Wellness — calm, clinical confidence rendered with generative AI.",
@@ -212,6 +214,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "ict",
+    slug: "ict-school-campaign-film",
     title: "ICT School — Campaign Film",
     category: "ai-films",
     categoryLabel: "AI BRAND FILM · EDUCATION",
@@ -228,47 +231,8 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "ampaware",
-    title: "AmpAware",
-    category: "startup",
-    categoryLabel: "STARTUP · IOT × AI",
-    description:
-      "Smart electricity monitoring system for Kerala households. Real-time energy intelligence for everyday homes.",
-    status: "IN DEVELOPMENT",
-    award: "2nd Prize — Sahakiran Energy Ideathon",
-    caseStudy: {
-      brief:
-        "Smart electricity monitoring for Kerala households — real-time energy intelligence for everyday homes. Co-founded and led as CEO.",
-      // TODO(Mazin): approach / outcome (pilot numbers when shareable)
-    },
-    poster: {
-      title: "AMPAWARE",
-      sub: "KNOW YOUR CURRENT",
-      gradient: "linear-gradient(120deg, #191905 0%, #0e0e04 55%, #060606 100%)",
-      accent: "#e6d27a",
-    },
-  },
-  {
-    id: "tripsplit",
-    title: "TripSplit",
-    category: "web-app",
-    categoryLabel: "MOBILE APP · NEXT.JS 15 + SUPABASE",
-    description:
-      "Trip expense splitting app with a complete UI designed in warm dark luxury glassmorphism.",
-    status: "IN DEVELOPMENT",
-    caseStudy: {
-      brief:
-        "Trip expense splitting app with a complete UI designed in warm dark luxury glassmorphism.",
-    },
-    poster: {
-      title: "TRIPSPLIT",
-      sub: "SPLIT FAIR. TRAVEL FAR.",
-      gradient: "linear-gradient(120deg, #16100a 0%, #0d0a06 55%, #060606 100%)",
-      accent: "#d9b98a",
-    },
-  },
-  {
     id: "calivista",
+    slug: "calivista-city-guide",
     title: "Calivista",
     category: "web-app",
     categoryLabel: "WEB APP · CITY GUIDE",
@@ -288,6 +252,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "art-of-teaching",
+    slug: "art-of-teaching",
     title: "Art of Teaching",
     category: "ai-films",
     categoryLabel: "VIDEO PRODUCTION · MULEARN",
@@ -315,6 +280,14 @@ export const CONCEPT_LAB = {
 
 export const CONCEPTS: Concept[] = [
   {
+    id: "porsche",
+    title: "Porsche — Spoof Ad",
+    tag: "SPEC AD",
+    youtube: "wlJ611cUBD0",
+    image: "/uploads/films/porsche.jpg",
+    alt: "Frame from a spec spoof ad for Porsche: a man adjusting his collar beside a sports car above the sea",
+  },
+  {
     id: "lenskart",
     title: "Lenskart — Spoof Ad",
     tag: "SPEC AD",
@@ -335,6 +308,7 @@ export const CONCEPTS: Concept[] = [
     title: "Bluestone — Jewelry Spot",
     tag: "SPEC AD",
     video: "/uploads/films/bluestone.mp4",
+    youtube: "YW0qFRAdKjg",
     image: "/uploads/films/bluestone.jpg",
     alt: "Frame from a spec jewelry spot for Bluestone",
   },
@@ -393,7 +367,7 @@ export const ACHIEVEMENTS: Achievement[] = [
 
 export const TEACHING = {
   eyebrow: "Education",
-  heading: "TEACHING THE AI GENERATION",
+  heading: "AI TRAINING & WORKSHOPS",
   paragraph:
     "At Demand School, I run AI Contentology — the only course where students graduate having produced real, commercialized AI ads. Not simulated projects. Actual client-grade brand films.",
   highlights: [
@@ -412,7 +386,7 @@ export const TEACHING = {
 /* ------------------------------------------------------------------ */
 
 export const TRAVEL = {
-  heading: "6 COUNTRIES EXPLORED",
+  heading: "6+ COUNTRIES EXPLORED",
   sub: "Thailand · Malaysia · and counting...",
   line: "Working toward documenting the world, one city at a time.",
   note: "Long-term: travel content creator",
@@ -446,11 +420,11 @@ export const TRAVEL = {
 
 export const CONTACT = {
   eyebrow: "Let's Talk",
-  heading: "READY WHEN YOU ARE.",
+  heading: "WORK WITH MAZIN KP.",
   statement:
-    "Whether you need a brand film, a creative collaborator, or someone who can make your product look like it belongs in a commercial — let's make it happen.",
+    "Whether you need an AI brand film, a product ad, or a clear plan for where AI fits in your business — let's make it happen. Working remotely with brands in the GCC, India, the UK and US.",
   availableFor:
-    "AI Brand Films · Course Collaborations · Startup Consulting · Speaking",
+    "AI Brand Films · AI Product Ads · AI Consulting · AI Training",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -460,9 +434,9 @@ export const CONTACT = {
 export const WORK_WITH_ME = {
   offers: [
     "AI Brand Films",
-    "Course Collaborations",
-    "Startup Consulting",
-    "Speaking",
+    "AI Product Ads",
+    "AI Consulting",
+    "AI Training",
   ],
   // TODO(Mazin): review these steps — generic engagement flow, tune
   // the wording to how you actually start projects
@@ -497,9 +471,9 @@ export const WORK_WITH_ME = {
 
 /** Real client and collaboration names only. */
 export const CLIENTS = [
-  "HU · UAE",
+  "Dar Al Saif · Oman",
+  "Bornora · UAE",
   "TopAd · Oman",
-  "Coreve",
   "Nurena",
   "ICT School",
   "MuLearn Foundation",
@@ -509,3 +483,36 @@ export const CLIENTS = [
 /** TODO(Mazin): real quotes only — component stays hidden until
  *  this array has entries. */
 export const TESTIMONIALS: Testimonial[] = [];
+
+/* ------------------------------------------------------------------ */
+/*  FAQ                                                                */
+/* ------------------------------------------------------------------ */
+
+/** TODO(Mazin): review every answer — add turnaround times and any
+ *  specifics you are happy to publish. */
+export const FAQ = [
+  {
+    q: "What is an AI brand film?",
+    a: "A brand film or commercial produced with generative AI instead of a physical shoot. The concept, visuals, voice and edit are all directed by me, so the result looks like a traditional commercial without the crew, location and equipment a shoot needs.",
+  },
+  {
+    q: "Do you work with brands outside India?",
+    a: "Yes. Past clients include Bornora in the UAE, and Dar Al Saif and TopAd in Oman, and every project runs remotely over calls, WhatsApp and email. I take on brands across the GCC, the UK, Europe and the US.",
+  },
+  {
+    q: "How much does an AI brand film or product ad cost?",
+    a: "It depends on the length, the number of deliverables and how complex the concept is. Send a short brief and I will reply with a quote.",
+  },
+  {
+    q: "What do you need from me to start?",
+    a: "The brand, the product (photos or existing assets help) and what the film needs to feel like. We then agree the concept, timeline and budget before anything is produced.",
+  },
+  {
+    q: "What does AI consulting cover?",
+    a: "Where and when to implement AI in your business, building the systems to do it, and an AI strategy tied to growth. On the marketing side, I help with Instagram-led and LinkedIn-led strategy.",
+  },
+  {
+    q: "Do you run AI training?",
+    a: "Yes. I teach AI Contentology at Demand School, where students produce commercial-grade AI ads, and I run workshops for student and professional groups.",
+  },
+] as const;

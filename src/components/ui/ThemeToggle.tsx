@@ -31,7 +31,7 @@ export default function ThemeToggle() {
       role="switch"
       aria-checked={light}
       aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
-      className="group relative h-8 w-[60px] overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--accent)_35%,transparent)] transition-colors duration-300"
+      className="group relative h-8 w-[60px] overflow-hidden before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[''] rounded-full border border-[color-mix(in_srgb,var(--accent)_35%,transparent)] transition-colors duration-300"
       style={{
         backgroundColor: "color-mix(in srgb, var(--accent) 8%, transparent)",
         backdropFilter: "blur(8px)",

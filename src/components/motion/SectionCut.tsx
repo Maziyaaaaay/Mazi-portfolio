@@ -20,7 +20,7 @@ export default function SectionCut({
       className="container-cine flex items-center gap-5 py-3"
       aria-hidden
     >
-      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+      <span className="font-mono text-xs uppercase tracking-[0.3em] text-faint">
         SC&nbsp;{scene}
       </span>
       <motion.span
@@ -30,7 +30,7 @@ export default function SectionCut({
         transition={{ duration: 0.9, ease: EASE_CINE }}
         className="h-px flex-1 origin-left bg-line"
       />
-      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
+      <span className="font-mono text-xs uppercase tracking-[0.3em] text-faint">
         {label} · 24FPS
       </span>
     </div>

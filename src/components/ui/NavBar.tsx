@@ -59,7 +59,7 @@ export default function NavBar() {
         <a
           href="#top"
           onClick={() => setMenuOpen(false)}
-          className="font-display text-2xl tracking-[0.2em] text-cream transition-colors duration-300 hover:text-gold"
+          className="flex min-h-11 items-center font-display text-2xl tracking-[0.2em] text-cream transition-colors duration-300 hover:text-gold"
           aria-label="Mazin KP — back to top"
         >
           MAZIN&nbsp;KP
@@ -94,7 +94,7 @@ export default function NavBar() {
           {/* Mobile hamburger */}
           <button
             type="button"
-            className="text-cream md:hidden"
+            className="flex h-11 w-11 items-center justify-center text-cream md:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}

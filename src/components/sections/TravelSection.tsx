@@ -68,7 +68,7 @@ function TravelDeck() {
         })}
       </div>
 
-      <div className="mt-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+      <div className="mt-6 flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em]">
         <span className="flex items-center gap-1.5 text-faint">
           <span className="inline-block h-1 w-1 rounded-full bg-gold" aria-hidden />
           {top.caption}
@@ -129,7 +129,7 @@ export default function TravelSection() {
             <p className="mt-8 max-w-sm font-body text-sm leading-relaxed text-muted">
               {TRAVEL.line}
             </p>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-gold-dim">
+            <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-gold-dim">
               {TRAVEL.note}
             </p>
           </motion.div>

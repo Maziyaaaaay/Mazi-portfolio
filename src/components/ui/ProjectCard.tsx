@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Award, ExternalLink, Play } from "lucide-react";
 import type { Project } from "@/types";
@@ -100,7 +101,7 @@ export default function ProjectCard({
             announced in the expanded case view */}
         <span
           aria-hidden
-          className={`absolute left-3 top-3 rounded-full border bg-void/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-sm ${STATUS_STYLES[project.status]}`}
+          className={`absolute left-3 top-3 rounded-full border bg-void/70 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] backdrop-blur-sm ${STATUS_STYLES[project.status]}`}
         >
           {project.status}
         </span>
@@ -123,7 +124,7 @@ export default function ProjectCard({
             }`}
           >
             <Magnetic strength={0.3}>
-              <span className="glass flex items-center gap-2 rounded-full px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-gold">
+              <span className="glass flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs uppercase tracking-[0.25em] text-gold">
                 {hasVideo && <Play size={13} aria-hidden />}
                 View
               </span>
@@ -161,11 +162,16 @@ export default function ProjectCard({
       )}
 
       <div className="mt-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-faint">
           {project.categoryLabel}
         </p>
         <h3 className="mt-2 flex items-center gap-2 font-display text-2xl tracking-wide text-cream md:text-3xl">
-          {project.title}
+          <Link
+            href={`/work/${project.slug}`}
+            className="transition-colors duration-300 hover:text-gold"
+          >
+            {project.title}
+          </Link>
           {project.link && !opensCase && (
             <a
               href={project.link}
@@ -182,7 +188,7 @@ export default function ProjectCard({
           {project.description}
         </p>
         {project.award && (
-          <p className="mt-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-gold">
+          <p className="mt-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-gold">
             <Award size={12} aria-hidden />
             {project.award}
           </p>

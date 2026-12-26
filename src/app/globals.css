@@ -376,7 +376,7 @@ body::after {
   }
 }
 #preloader {
-  animation: preloader-autohide 0.6s ease 2.4s forwards;
+  animation: preloader-autohide 0.4s ease 1.2s forwards;
 }
 html.preloader-done #preloader {
   display: none;

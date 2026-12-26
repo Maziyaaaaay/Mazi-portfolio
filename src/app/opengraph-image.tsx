@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "Muhammed Mazin KP — AI Content Architect, Educator & Founder";
+  "Muhammed Mazin KP — AI Brand Films, AI Ads & Consulting";
 
 export default async function OpengraphImage() {
   const bebas = await readFile(
@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
             marginBottom: 28,
           }}
         >
-          KERALA, INDIA — AI CONTENT ARCHITECT
+          MAZIN KP — AI BRAND FILMS & AI ADS
         </div>
         <div
           style={{
@@ -69,9 +69,9 @@ export default async function OpengraphImage() {
           <span style={{ color: "#C8F135" }}>·</span>
           <span>AI BRAND FILMS</span>
           <span style={{ color: "#C8F135" }}>·</span>
-          <span>EDUCATOR</span>
+          <span>AI ADS</span>
           <span style={{ color: "#C8F135" }}>·</span>
-          <span>FOUNDER</span>
+          <span>AI CONSULTING</span>
         </div>
       </div>
     ),

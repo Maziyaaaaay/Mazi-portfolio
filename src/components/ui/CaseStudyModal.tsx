@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, ExternalLink, X } from "lucide-react";
+import { ArrowRight, Award, ExternalLink, X } from "lucide-react";
 import type { Project, VideoSource } from "@/types";
 import { asset } from "@/lib/asset";
 import { blurProps } from "@/lib/blur";
@@ -93,7 +94,7 @@ export default function CaseStudyModal({
             type="button"
             onClick={onClose}
             aria-label="Close case study"
-            className="absolute right-5 top-5 z-10 text-cream/70 transition-colors duration-300 hover:text-gold"
+            className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center text-cream/70 transition-colors duration-300 hover:text-gold"
           >
             <X size={32} />
           </button>
@@ -128,10 +129,10 @@ export default function CaseStudyModal({
             {/* case content */}
             <div className="p-7 md:p-10">
               <div className="flex flex-wrap items-center gap-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-faint">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-faint">
                   {project.categoryLabel}
                 </p>
-                <span className="rounded-full border border-gold/40 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                <span className="rounded-full border border-gold/40 px-3 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-gold">
                   {project.status}
                 </span>
               </div>
@@ -141,7 +142,7 @@ export default function CaseStudyModal({
               </h3>
 
               {project.award && (
-                <p className="mt-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-gold">
+                <p className="mt-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-gold">
                   <Award size={12} aria-hidden />
                   {project.award}
                 </p>
@@ -157,7 +158,7 @@ export default function CaseStudyModal({
                         key={key}
                         className={key === "brief" ? "md:col-span-2" : undefined}
                       >
-                        <dt className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold-dim">
+                        <dt className="font-mono text-xs uppercase tracking-[0.3em] text-gold-dim">
                           {label}
                         </dt>
                         <dd className="mt-2 font-body text-sm leading-relaxed text-cream/85">
@@ -168,6 +169,14 @@ export default function CaseStudyModal({
                   })}
                 </dl>
               )}
+
+              <Link
+                href={`/work/${project.slug}`}
+                className="mr-3 mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 font-body text-xs font-semibold uppercase tracking-[0.15em] text-void transition-colors duration-300 hover:bg-cream"
+              >
+                Full case study
+                <ArrowRight size={13} aria-hidden />
+              </Link>
 
               {project.link && (
                 <a

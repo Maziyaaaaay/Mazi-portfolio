@@ -38,7 +38,7 @@ export default function ScrollTimecode() {
       className="pointer-events-none fixed bottom-5 right-5 z-[100] hidden items-center gap-3 rounded-full glass glass-light px-4 py-2 sm:flex"
       aria-hidden
     >
-      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
+      <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted">
         TC <span className="text-gold">{tc}</span>
       </span>
       <span className="relative h-px w-16 overflow-hidden bg-elevated">

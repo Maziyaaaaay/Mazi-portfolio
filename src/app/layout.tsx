@@ -9,7 +9,7 @@ import Providers from "@/components/Providers";
 import Aurora from "@/components/motion/Aurora";
 import Preloader from "@/components/motion/Preloader";
 import ScrollTimecode from "@/components/ui/ScrollTimecode";
-import { SITE } from "@/lib/constants";
+import { SERVICES, SITE } from "@/lib/constants";
 
 // Variable font (wght + wdth) — the display voice is condensed black,
 // and the axes stay animatable for kinetic type.
@@ -43,14 +43,16 @@ export const metadata: Metadata = {
     canonical: SITE.url,
   },
   keywords: [
-    "AI Content Architect",
     "AI brand films",
+    "AI product ads",
+    "AI video production",
+    "AI commercial",
     "generative AI video",
-    "AI educator",
-    "prompt engineering",
-    "AmpAware",
-    "Demand School",
-    "Kerala",
+    "AI consulting",
+    "AI marketing strategy",
+    "AI training",
+    "AI video production UAE",
+    "AI video production Saudi Arabia",
     "Mazin KP",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
@@ -80,40 +82,93 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.name,
-  alternateName: ["Mazin KP", "Mazi"],
-  url: SITE.url,
-  image: `${SITE.url}/uploads/profile.jpeg`,
-  email: `mailto:${SITE.email}`,
-  telephone: SITE.phone,
-  jobTitle: "AI Content Architect",
-  description: SITE.description,
-  address: {
-    "@type": "PostalAddress",
-    addressRegion: "Kerala",
-    addressCountry: "IN",
+const AREAS_SERVED = [
+  "United Arab Emirates",
+  "Saudi Arabia",
+  "Oman",
+  "Qatar",
+  "Kuwait",
+  "Bahrain",
+  "India",
+  "United Kingdom",
+  "United States",
+];
+
+const siteSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.shortName,
+    description: SITE.description,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE.url}/#person` },
   },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "College of Engineering Thalassery",
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE.url}/#person`,
+    name: SITE.name,
+    alternateName: ["Mazin KP", "Mazi"],
+    url: SITE.url,
+    image: `${SITE.url}/uploads/profile.jpeg`,
+    email: `mailto:${SITE.email}`,
+    telephone: SITE.phone,
+    jobTitle: "AI Content Architect",
+    description: SITE.description,
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Kerala",
+      addressCountry: "IN",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "College of Engineering Thalassery",
+    },
+    worksFor: [{ "@type": "Organization", name: "Demand School" }],
+    sameAs: [SITE.linkedin, SITE.instagram],
+    knowsAbout: [
+      "AI Video Production",
+      "AI Brand Films",
+      "AI Product Advertising",
+      "Generative AI",
+      "AI Strategy Consulting",
+      "Social Media Marketing",
+      "AI Education",
+    ],
   },
-  worksFor: [
-    { "@type": "Organization", name: "AmpAware" },
-    { "@type": "Organization", name: "Demand School" },
-  ],
-  sameAs: [SITE.linkedin],
-  knowsAbout: [
-    "AI Video Production",
-    "Generative AI",
-    "Prompt Engineering",
-    "Brand Films",
-    "AI Education",
-    "Startup Building",
-  ],
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE.url}/#service`,
+    name: `${SITE.shortName} — AI Brand Films & AI Consulting`,
+    url: SITE.url,
+    image: `${SITE.url}/opengraph-image`,
+    description: SITE.description,
+    email: SITE.email,
+    telephone: SITE.phone,
+    founder: { "@id": `${SITE.url}/#person` },
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Kerala",
+      addressCountry: "IN",
+    },
+    areaServed: AREAS_SERVED.map((name) => ({ "@type": "Country", name })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "AI services",
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  },
+];
 
 export default function RootLayout({
   children,
@@ -136,7 +191,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
         <Providers>
           <Aurora />
